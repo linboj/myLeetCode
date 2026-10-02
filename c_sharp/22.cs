@@ -26,3 +26,28 @@ public class Solution
         current.RemoveAt(current.Count - 1);
     }
 }
+
+public class Solution2
+{
+    public IList<string> GenerateParenthesis(int n)
+    {
+        List<string> result = new();
+        GetAllValid(0, 0, "", result, n);
+        return result;
+    }
+
+    private void GetAllValid(int nOpen, int nClose, string current, List<string> result, int n)
+    {
+        if (current.Length == 2 * n)
+        {
+            result.Add(current);
+            return;
+        }
+
+        if (nOpen < n)
+            GetAllValid(nOpen + 1, nClose, current + "(", result, n);
+
+        if (nClose < nOpen)
+            GetAllValid(nOpen, nClose + 1, current + ")", result, n);
+    }
+}
